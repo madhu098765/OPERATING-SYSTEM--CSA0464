@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char data[100];
+
+    fp = fopen("test.txt","w");
+    fprintf(fp,"Operating Systems Lab");
+    fclose(fp);
+
+    fp = fopen("test.txt","r");
+    fgets(data,100,fp);
+    printf("File Content: %s\n",data);
+    fclose(fp);
+
+    rename("test.txt","newfile.txt");
+    printf("File Renamed\n");
+
+    remove("newfile.txt");
+    printf("File Deleted\n");
+
+    return 0;
+}

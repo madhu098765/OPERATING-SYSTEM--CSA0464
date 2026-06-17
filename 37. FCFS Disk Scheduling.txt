@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, i, head;
+    int req[100];
+    int total = 0;
+
+    printf("Enter Number of Requests: ");
+    scanf("%d", &n);
+
+    printf("Enter Request Queue:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &req[i]);
+
+    printf("Enter Initial Head Position: ");
+    scanf("%d", &head);
+
+    printf("\nSeek Sequence:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("%d -> ", req[i]);
+        total += abs(req[i] - head);
+        head = req[i];
+    }
+
+    printf("\nTotal Head Movement = %d\n", total);
+
+    return 0;
+}
